@@ -18,10 +18,8 @@ function flip(done){view('Flipping','<p class="big" id="coin">●</p>',[['Skip',
 function friend(){view('Friend question',text('Pick a level.'),cats('friend',['NICE','MEAN','NASTY']).map(([c,k])=>[c,()=>{const p=pick(P),q=draw(k);pass(p,()=>view('Read silently',text(esc(q))+text('Say a friend’s name out loud.'),[['Flip the coin',()=>flip(()=>{const h=rand(2);view(h?'Heads':'Tails',h?big(q):text('The question stays secret.'),[['Next',friend]])})]]))}]))}
 all().find(g=>g[0]==='Friend Question')[1]=friend;
 
-const wide=on=>document.body.classList.toggle('wide',on);
-const prevGuess=guess;guess=function(n,d){mixPacks();prevGuess(n,d);const b=document.createElement('button');b.textContent='Landscape view: '+(cfg.wide?'on':'off');b.onclick=()=>{cfg.wide=!cfg.wide;save('cfg',cfg);guess(n,d)};app.append(b)};
+const prevGuess=guess;guess=function(n,d){mixPacks();prevGuess(n,d)};
 const prevStop=stop;stop=function(){prevStop()};
-new MutationObserver(()=>wide(!!(cfg.wide&&$('#t')&&app.querySelector('.big')))).observe(app,{childList:true});
 
 const prevMafia=mafia;function mafiaSetup(){const max=Math.max(1,Math.floor((P.length-1)/2)),o=cfg.maf||(cfg.maf={n:0,know:true});const n=Math.min(o.n||(P.length>=12?3:P.length>=8?2:1),max);const set=(k,v)=>()=>{o[k]=v;save('cfg',cfg);mafiaSetup()};view('Mafia setup',text(n+' Mafia, maximum '+max+(n===max&&n>1?'. Very hard for the town.':'')),[['− Mafia',set('n',Math.max(1,n-1)),''],['+ Mafia',set('n',Math.min(max,n+1)),''],['Mafia know each other: '+(o.know?'yes':'no'),set('know',!o.know),''],['Deal roles',()=>{cfg.mk=n;mafia()}]])}
 all().find(g=>g[0]==='Mafia')[1]=mafiaSetup;
