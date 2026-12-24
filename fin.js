@@ -31,3 +31,9 @@ function mvp(){const s=load('night',{}),top=Object.entries(s).sort((a,b)=>b[1]-a
 let current=null;const prevHowto=howto;howto=function(n,h,g){prevHowto(n,h,()=>{reshuffle();current={n,g};g()})};
 const prevHome=home;home=function(){prevHome();[['🏆 MVP card',mvp],['📚 Word packs',packs],...(current?[['▶ Resume '+current.n+' (restarts round)',current.g]]:[])].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;app.append(b)})};
 $('#home').onclick=home;home();
+
+const prevSettings=settings;settings=function(){prevSettings();const b=document.createElement('button');b.textContent='Install app';b.onclick=install;app.append(b);app.insertAdjacentHTML('beforeend','<p class="credit">made by ZeniDV (Davenci)</p>')};
+$('#settings').onclick=settings;
+
+const homeNoBar=home;home=function(){homeNoBar();const bar=document.createElement('div');bar.className='quick';const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{beep();f()};bar.append(b)};add('Random game',()=>{const l=all().filter(g=>F[flt](g)&&g[2]<=P.length);l.length?launch(pick(l)):players()});const last=all().find(g=>g[0]===load('recent',[])[0]);if(last)add('Play last',()=>launch(last));app.append(bar)};
+$('#home').onclick=home;home();
