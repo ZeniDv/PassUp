@@ -54,8 +54,7 @@ PassUp remembers what you've seen. Unused cards come first, even after closing t
 ## Super Lightweight
 **Less than 1 MB.** The app files total about **200 KB**, so it loads fast and barely takes up space on your phone.
 
-## Built With
-Plain HTML, CSS and JavaScript, as an installable Progressive Web App.
+## Built With Plain HTML, CSS and JavaScript, as an installable Progressive Web App.
 ---
 Made by ZeniDV (Davenci)
 
