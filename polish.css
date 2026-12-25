@@ -9,14 +9,16 @@ body.roster .chaosnext,body.settings .chaosnext{display:none}
 .stack .big{position:relative;z-index:1;margin:0;border-radius:22px;border:3px solid var(--accent);background:linear-gradient(160deg,#262630,#16161D);color:#fff;box-shadow:0 14px 28px #000a;backface-visibility:hidden;padding-top:44px}
 .sticker{display:inline-block;background:#FFD60A;color:#000;font:700 12px 'Space Grotesk',system-ui;border-radius:99px;padding:6px 14px;transform:rotate(-2deg)}.stack .sticker{position:absolute;z-index:2;top:-12px;left:14px}
 @keyframes flip3d{from{transform:perspective(800px) rotateY(180deg)}}
-.hero>.ni{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px) scale(1.06)}}main .grid .card{animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{border-left-color:#fff}}
+.hero>.ni{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px) scale(1.06)}}
 body.quake main{animation:shake .12s linear 5}.edge{position:fixed;inset:0;pointer-events:none;z-index:300;box-shadow:inset 0 0 60px 18px #ff1744;animation:fade .6s forwards}@keyframes fade{to{opacity:0}}
-:root[data-skin=red]{--bg:#8B001C!important;--card:#fff;--ink:#000;--accent:#6d0016!important;--glow:#ffffff22!important}
-[data-skin=red] body{background:linear-gradient(170deg,#B80D2F,#8B001C) fixed}[data-skin=red] header,[data-skin=red] .dock{background:rgba(139,0,28,.95)}
-[data-skin=red] body:not(.home):not(.settings) #app{background:#a20a28;border-color:#4d0010}
+:root[data-skin=red]{--bg:#E21B3C!important;--card:#fff;--ink:#000;--accent:#6d0016!important;--glow:#ffffff22!important}
+[data-skin=red] body{background:linear-gradient(170deg,#FF4D67,#E21B3C)}[data-skin=red] header,[data-skin=red] .dock{background:#E21B3C}
+[data-skin=red] body:not(.home):not(.settings) #app{background:#F0334F;border-color:#ffffff66}
 [data-skin=red] main .grid .card,[data-skin=red] .row2,[data-skin=red] .search,[data-skin=red] main .chips button,[data-skin=red] main .two button,[data-skin=red] main .seg2 button,[data-skin=red] main .util,[data-skin=red] main .install,[data-skin=red] main .back,[data-skin=red] main button.pill,[data-skin=red] .sel{background-color:#fff!important;color:#111;border-color:#6d0016}
 [data-skin=red] main button:not(.go):not(.play):not(.card):not(.star){background-color:#fff;color:#111}
 [data-skin=red] main .chips button.on,[data-skin=red] main .seg2 button.on,[data-skin=red] main button.pill.on{background-color:#ffd6dd!important;border:2px solid #FF2E54;color:#111}
 [data-skin=red] main button.go{background:#111;color:#fff}[data-skin=red] .stack .big{background:#fff;color:#111}[data-skin=red] .row2 small{color:#555}[data-skin=red] h3.label{color:#ffd6dd}
-[data-skin=red] main .hero{background:linear-gradient(120deg,#4d0010,#c2410c)}
+[data-skin=red] main .hero{background:linear-gradient(120deg,#B80D2F,#F97316)}
 .trap21{color:#FFD60A!important;text-shadow:0 0 18px #FF2E54}.confetti{height:120px;background:radial-gradient(circle,#FFD60A 4px,transparent 5px) 0 0/37px 41px,radial-gradient(circle,#FF2E54 4px,transparent 5px) 11px 17px/53px 47px,radial-gradient(circle,#00F5D4 3px,transparent 4px) 23px 5px/29px 33px;animation:fall 1s}@keyframes fall{from{transform:translateY(-60px);opacity:0}}
+/* smoother scrolling */
+.card>.ni,.wrap .star .ni{filter:none}main .grid .card{box-shadow:none;animation:none}header,.dock{backdrop-filter:none}body{background-attachment:scroll;transition:none}.grid .wrap{content-visibility:auto;contain-intrinsic-size:auto 126px}
