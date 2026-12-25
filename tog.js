@@ -21,7 +21,20 @@ if(cfg.heat){extra+=`<p>Heat ${heat}%</p><span class="bar" style="width:${heat}%
 v0(t,h+extra,btns);if(cfg.events&&h.includes('class="pass"')&&!rand(7))pop('RANDOM EVENT',cfg.na?pick(EV).replace('takes a sip','does 5 pushups'):pick(EV))};
 
 const s0=settings;settings=function(){s0();app.querySelectorAll('[data-k="spicy"]').forEach(x=>x.closest?.('.row')?.remove());[['quiet','Quiet mode (flash and vibrate)'],['na','No-alcohol mode'],['events','Random events'],['heat','Heat meter']].forEach(([k,n])=>{const x=document.createElement('button');x.textContent=n+': '+(cfg[k]?'on':'off');if(cfg[k])x.className='on';x.onclick=()=>{cfg[k]=!cfg[k];save1();settings()};app.append(x)})};
-const p0=players;players=function(){p0();[['Save as Barkada preset',()=>{cfg.preset=[...P];save1();alert('Preset saved.')}],['Load Barkada preset',()=>{if(!cfg.preset?.length)return alert('No preset saved yet.');P=[...cfg.preset];save('players',P);players()}]].forEach(([t,f])=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;app.append(x)})};
+const p0=players;players=function(){p0();
+if(!cfg.presets){cfg.presets=cfg.preset?.length?{'My Barkada':cfg.preset}:{};delete cfg.preset;save1()}
+const add=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;app.append(x)};
+app.insertAdjacentHTML('beforeend','<h2>Barkada presets</h2>');
+add('+ Save current players as preset',()=>{if(!P.length)return alert('Add players first.');const n=(prompt('Name this barkada')||'').trim().slice(0,30);if(!n)return;if(Object.hasOwn(cfg.presets,n)&&!confirm('Replace the preset "'+n+'"?'))return;cfg.presets={...cfg.presets,[n]:[...P]};save1();players()});
+[...picked].forEach(n=>{if(!Object.hasOwn(cfg.presets,n))picked.delete(n)});
+Object.entries(cfg.presets).forEach(([n,l])=>{const on=picked.has(n),x=document.createElement('button');x.className='pill'+(on?' on':'');x.innerHTML=(on?'✓ ':'')+'<b>'+esc(n)+'</b> ('+l.length+')<br><small>'+esc(l.join(', '))+'</small>';x.onclick=()=>{on?picked.delete(n):picked.add(n);const y=scrollY;players();scrollTo(0,y)};app.append(x)});
+if(!picked.size)return app.insertAdjacentHTML('beforeend','<p>Tap a preset to select it. You can select more than one.</p>');
+const names=[...picked];
+add('Load selected ('+names.length+')',()=>{const all=[...new Set(names.flatMap(n=>cfg.presets[n]))];if(all.length>20&&!confirm('That is '+all.length+' players. Only the first 20 will load. Continue?'))return;P=all.slice(0,20);save('players',P);picked.clear();players()});
+if(names.length===1){add('Rename',()=>{const old=names[0],n=(prompt('New name',old)||'').trim().slice(0,30);if(!n||n===old)return;if(Object.hasOwn(cfg.presets,n))return alert('That name is already used.');cfg.presets=Object.fromEntries(Object.entries(cfg.presets).map(([k,v])=>[k===old?n:k,v]));picked.clear();picked.add(n);save1();players()});add('Edit players',()=>edit(names[0]))}
+add('Delete selected ('+names.length+')',()=>{if(!confirm('Delete '+names.join(', ')+'?'))return;names.forEach(n=>delete cfg.presets[n]);picked.clear();save1();players()})};
+const picked=new Set();
+function edit(n){view('Edit preset','<p><b>'+esc(n)+'</b>: one name per line, up to 20.</p><textarea id="pl" rows="10">'+esc(cfg.presets[n].join('\n'))+'</textarea>',[['Save changes',()=>{const l=[...new Set($('#pl').value.split('\n').map(v=>v.trim().slice(0,20)).filter(Boolean))].slice(0,20);if(!l.length)return alert('Add at least one name.');cfg.presets[n]=l;save1();players()}],['Cancel',()=>players(),'']])}
 launch=function(g){if(P.length<g[2]){fill(Math.max(g[2],4));badge()}howto(g[0],g[3],g[1])};
 const h0=home;home=function(){h0();const i=document.createElement('input');i.placeholder='Search games';i.type='search';i.oninput=()=>{const q=i.value.toLowerCase();app.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');app.querySelectorAll('.grid').forEach(g=>{const none=![...g.children].some(c=>c.style.display!=='none');g.style.display=none?'none':'';if(g.previousElementSibling)g.previousElementSibling.style.display=none?'none':''})};app.prepend(i)};
 ART['Who’s In My Head?']=['#b57bff','<text x="12" y="17" font-size="15" text-anchor="middle">🤔</text>'];
