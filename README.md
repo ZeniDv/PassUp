@@ -7,6 +7,8 @@ PassUp is a mobile-first party game app with 55 pass-the-phone games, Taglish pr
 1. Open the app link in Chrome on Android.
 2. Go to **Settings > Install app**.
 
+Camera and microphone games ask for permission first.
+
 ## Games
 - **Social Chaos:** Hot Seat, Most Likely To, Comedy God, Count to 21 and more
 - **Mind Games:** Impostor, Mafia, Werewolf, Telepathy and more
@@ -25,15 +27,6 @@ PassUp is a mobile-first party game app with 55 pass-the-phone games, Taglish pr
 - Red, Neon Dark, AMOLED and Cyber themes
 - No-repeat shuffle and offline play
 
-## Install
-1. Open the app link in Chrome on Android.
-2. Go to **Settings > Install app**.
-
-Camera and microphone games ask for permission first.
-
-## Play Responsibly
-Drinking is always optional. Skip anything that makes you uncomfortable.
-
 ## Content Library
 **2,200+ unique words, prompts, questions and challenges**, all stored in the app.
 
@@ -50,13 +43,12 @@ PassUp remembers what you've seen. Unused cards come first, even after closing t
 - Players, history and settings stay on your phone
 - Export a backup to keep or move your data
 - Camera and microphone are used only during their games, and nothing is recorded or saved by the app
-- 
-## Super Lightweight
-**Less than 1 MB.** The app files total about **200 KB**, so it loads fast and barely takes up space on your phone.
 
-## Built With Plain HTML, CSS and JavaScript, as an installable Progressive Web App.
----
-Made by ZeniDV (Davenci)
+## Super Lightweight
+The app files total about **200 KB**, so it loads fast and barely takes up space on your phone.
+
+## Built With
+Plain HTML, CSS and JavaScript, as an installable Progressive Web App.
 
 ## Status
 **Version 0.2.** Tested on an Android phone.
@@ -66,3 +58,8 @@ Made by ZeniDV (Davenci)
 - Silent Trap levels are relative, not true decibel readings
 - Found a bug? Send a screenshot to the developer.
 
+## Play Responsibly
+Drinking is always optional. Skip anything that makes you uncomfortable.
+
+---
+Made by ZeniDV (Davenci)
