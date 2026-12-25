@@ -3,7 +3,7 @@ const CLICK={Soft:['sine',320,.04],Mechanical:['square',1700,.02],Pop:['sine',65
 function beep(f,d=.08){if(!cfg.sound)return;let type='sine';if(f===undefined){const c=CLICK[cfg.click||'Soft'];if(!c)return;[type,f,d]=c}try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=cfg.vol*(type==='square'?.1:.3);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
 const badge=()=>$('#players').dataset.n=P.length;
 const basePlayers2=players;players=function(){basePlayers2();badge()};
-const MIN={'Hot Seat':10,'Friend Question':5,'Impostor':10,'Wink Murder':10,'Mafia':20,'Werewolf':20,'Pinoy Henyo':5,'Charades':5,'Forbidden Words':15,'Who’s In My Head?':15,'Comedy God':20,'Most Likely To':5};
+const MIN={'Hot Seat':10,'Paranoia':5,'Impostor':10,'Wink Murder':10,'Mafia':20,'Werewolf':20,'Pinoy Henyo':5,'Charades':5,'Forbidden Words':15,'Who’s In My Head?':15,'Comedy God':20,'Most Likely To':5};
 const BIG=['Impostor','Mafia','Werewolf','Forbidden Words','Comedy God','Most Likely To','Charades'];
 const HUE=['#ff2a5f','#8b5cf6','#f59e0b','#06b6d4','#22c55e'];
 const F={All:()=>true,'3-5P':g=>g[2]<=5,'6+P':g=>BIG.includes(g[0]),'No drinking':g=>g[0]!=='Cheers Roulette',Fast:g=>(MIN[g[0]]||3)<=5};let flt='All';

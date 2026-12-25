@@ -14,9 +14,9 @@ let basePinoy;const mixPacks=()=>{basePinoy=basePinoy||[...DECKS.pinoy];const a=
 const IC={Daily:'🏠',School:'🏫',Sports:'🏀',Characters:'🎭',All:'✨',NICE:'💐',FUNNY:'😂',MEAN:'😈',NASTY:'🌶️',General:'🧩',Filipino:'🇵🇭',Food:'🍜',Movies:'🎬',Anime:'⚔️',Music:'🎵',Random:'🎲',Custom:'✏️'};
 const prevView=view;view=function(t,h,b=[]){prevView(t,h,b.map(([l,f,c])=>[IC[l.split(' ')[0]]&&l.length<28?IC[l.split(' ')[0]]+' '+l:l,f,c]))};
 
-function flip(done){view('Flipping','<p class="big" id="coin">●</p>',[['Skip',()=>{stop();done()},'']]);let i=0;(function turn(){const c=$('#coin');c.textContent=i%2?'TAILS':'HEADS';c.style.transform=`rotateX(${i*180}deg)`;beep(i>13?80:400+i*30,.08);buzz(20);if(++i>17){stop();timers.push(setTimeout(done,500));return}timers.push(setTimeout(turn,60+i*i*.7))})()}
-function friend(){view('Friend question',text('Pick a level.'),cats('friend',['NICE','MEAN','NASTY']).map(([c,k])=>[c,()=>{const p=pick(P),q=draw(k);pass(p,()=>view('Read silently',text(esc(q))+text('Say a friend’s name out loud.'),[['Flip the coin',()=>flip(()=>{const h=rand(2);view(h?'Heads':'Tails',h?big(q):text('The question stays secret.'),[['Next',friend]])})]]))}]))}
-all().find(g=>g[0]==='Friend Question')[1]=friend;
+function flip(done){view('Flipping','<p class="big" id="coin">●</p>',[['Skip',()=>{stop();done()},'']]);let i=0;timers.push(setTimeout(function turn(){const c=$('#coin');c.textContent=i%2?'TAILS':'HEADS';c.style.transform=`rotateX(${i*180}deg)`;beep(i>13?80:400+i*30,.08);buzz(20);if(++i>17){stop();timers.push(setTimeout(done,500));return}timers.push(setTimeout(turn,90+i*i*1.1))},900))}
+function friend(){view('Paranoia',text('Pick a level.'),cats('friend',['NICE','MEAN','NASTY']).map(([c,k])=>[c,()=>{const p=pick(P),q=draw(k);pass(p,()=>view('Read silently',text(esc(q))+text('Say a friend’s name out loud.'),[['Flip the coin',()=>flip(()=>{const h=rand(2);view(h?'Heads':'Tails',h?big(q):text('The question stays secret.'),[['Next',friend]])})]]))}]))}
+all().find(g=>g[0]==='Paranoia')[1]=friend;
 
 const prevGuess=guess;guess=function(n,d){mixPacks();prevGuess(n,d)};
 const prevStop=stop;stop=function(){prevStop()};
