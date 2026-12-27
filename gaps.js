@@ -1,4 +1,4 @@
-function draw(k){const base=k.split('/')[0],ids=DECKS[k].map(t=>base+':'+t),u=new Set(used[base]||[]);let f=ids.filter(i=>!u.has(i));if(!f.length){ids.forEach(i=>u.delete(i));f=ids}const id=pick(f);u.add(id);used[base]=[...u];save('used',used);return id.slice(base.length+1)}
+function draw(k){const base=k.split('/')[0],deck=DECKS[k],Q=load('queue',{}),seen=new Set(used[base]||[]),id=t=>base+':'+t;let q=(Q[k]||[]).filter(t=>deck.includes(t)&&!seen.has(id(t)));const have=new Set(q),extra=deck.filter(t=>!seen.has(id(t))&&!have.has(t));if(extra.length)q=q.length?mix([...q,...extra]):mix(extra);if(!q.length){deck.forEach(t=>seen.delete(id(t)));q=mix(deck)}const t=q.shift();seen.add(id(t));used[base]=[...seen];Q[k]=q;save('used',used);save('queue',Q);return t}
 const cat=(base,o)=>Object.entries(o).map(([c,v])=>{const k=base+'/'+c;DECKS[k]=v.split('|');DECKS[base]=[...new Set([...(DECKS[base]||[]),...DECKS[k]])];return[c,k]});
 const PIN=cat('pinoy',{
 Animals:'Kalabaw|Kuneho|Elepante|Buwaya|Paniki|Pagong|Unggoy|Kambing|Octopus|Giraffe|Palaka|Tutubi|Langgam|Pating|Kangaroo|Agila|Ahas|Alitaptap|Zebra|Dolphin',
