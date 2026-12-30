@@ -33,11 +33,11 @@ head('Appearance and Audio');const seg=mk('div','seg2','');['red','crimson','amo
 const vol=mk('div','row2','<b>Volume</b>'),r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.05;r.value=cfg.vol;r.onchange=()=>{put('vol',+r.value);beep()};vol.append(r);app.append(vol);
 const sel=document.createElement('select');sel.className='sel';sel.innerHTML=['Soft','Mechanical','Pop','Arcade','Haptics only'].map(k=>`<option ${k===(cfg.click||'Soft')?'selected':''}>${k}</option>`).join('');sel.onchange=()=>{put('click',sel.value);beep()};app.append(mk('h3','label','Click Sound'),sel);
 head('Data and App');app.append(mk('button','install',svg('down')+'Install App',install));
-pair(['Export Backup',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'PassUp',players:P,used,cfg})]));a.download='passup-backup.json';a.click()}],['Import Backup',()=>{const f=document.createElement('input');f.type='file';f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!Array.isArray(d.players))throw 0;save('players',d.players.map(String));save('used',d.used||{});save('cfg',{...cfg,...d.cfg});location.reload()}catch{alert('That is not a PassUp backup file.')}};f.click()}],'raised');
+pair(['Export Backup',()=>backupExport()],['Import Backup',()=>backupImport()],'raised');
 pair(['Reset Seen Cards',()=>ask('Reset seen cards?',()=>{used={};save('used',used)})],['Reset Player List',()=>ask('Remove all players?',()=>{P=[];save('players',P);badge()})],'raised danger');
 const link=location.href.split(/[?#]/)[0];
 head('About');app.append(mk('div','about','<p><b>PassUp</b> is a pass-the-phone party app for barkadas: one phone, one group, endless party games. Taglish prompts, offline play, no account needed.</p><p>Drinking is always optional.</p>'));
 head('Nag-error? Gawin ito');app.append(mk('div','about',`<p>Posibleng may bagong update. Sundin in order:</p><ol><li>Isara nang tuluyan ang app, tapos buksan ulit nang dalawang beses (may internet).</li><li>Kung sira pa rin, mag-Export Backup sa taas.</li><li>Buksan ang link sa Chrome, i-refresh, tapos i-install ulit (uninstall muna ang luma).</li><li>Nawala ang players? I-Import Backup.</li></ol><p class="link">${esc(link)}</p>`),mk('button','util','Copy App Link',()=>navigator.clipboard?navigator.clipboard.writeText(link).then(()=>alert('Link copied.'),()=>alert(link)):alert(link)));
-app.append(mk('p','foot','PassUp 0.2 • One phone. One group. Endless party games.<br>made by ZeniDV (Davenci)'))};
+app.append(mk('p','foot','PassUp '+APP.version+' • One phone. One group. Endless party games.<br>made by ZeniDV (Davenci)'))};
 $('#home').onclick=home;$('#settings').onclick=settings;home();
 })();
