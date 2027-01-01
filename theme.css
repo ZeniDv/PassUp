@@ -68,3 +68,37 @@ html body[data-scr=list] main button:not(.go){text-align:left}
 html[data-theme2=shonen-zine] body[data-scr] h1{background:var(--text-primary);color:#000;padding:6px 14px;clip-path:var(--clip-card)}
 html[data-theme2=party-deck] body[data-scr] h1{border-block:4px double #EDE6D6;padding:8px 0}
 html main .chips.cats button{padding:8px 11px;font-size:.9rem}html main .chips.cats{gap:6px}
+/* 1.5: card layout with no overlap, one filter row, calm banner, solid players ring */
+html main .grid .card{justify-content:flex-start;align-items:flex-start;padding:10px 12px 12px;min-height:160px}
+main .grid .card>.art{position:static;align-self:flex-end;flex:none;width:68px;height:68px;margin:-2px -4px 4px 0}
+main .grid .card>span{margin-top:auto;text-align:left;line-height:1.2;overflow-wrap:anywhere;width:100%}.card small{padding-right:16px}
+html main .chips.cats{flex-wrap:wrap;overflow:visible;gap:6px}.chips.filters{flex-wrap:wrap;overflow:visible}.chips:not([hidden]).filters{display:flex}
+html[data-theme2=playful-arcade] main .hero{background:radial-gradient(circle at 92% 12%,#FFD23F 0 9px,transparent 10px),radial-gradient(circle at 80% 88%,#35D5D0 0 12px,transparent 13px),radial-gradient(circle at 96% 66%,#fff 0 6px,transparent 7px),linear-gradient(135deg,#F5224F,#8d0f2c)}
+.hero>.ni{filter:none}
+html[data-theme2=party-deck] header #players{border:3px solid #EDE6D6!important;border-radius:50%!important;width:44px;height:44px;flex:none}
+html[data-theme2=party-deck] .wrap::after{content:'\2660\FE0E';font-family:serif;font-size:16px;transform:none}
+.modes{margin-bottom:8px}
+/* light mode */
+html[data-mode=light] body{background:var(--pattern-bg),#CE2B42!important}
+html[data-mode=light] header{background:#CE2B42!important}html[data-mode=light] header .mark{color:#fff}html[data-mode=light] header .mark b{color:#FFD76A}
+html[data-mode=light] header .nav{background:#fff!important;color:#23121a!important;border:2px solid #7d1426!important}
+html[data-mode=light] header #players{border:3px solid #7d1426!important}
+html[data-mode=light] body:not(.home) #app{background:#FFF7F8!important;color:#23121a;border-color:#7d1426}
+html[data-mode=light] body:not(.home) #app :is(h1,h2,p,label,small,b,span:not(.sticker):not(.catbadge)){color:#23121a}
+html[data-mode=light] main button,html[data-mode=light] main .row2,html[data-mode=light] main .about,html[data-mode=light] .search,html[data-mode=light] main input:not([type=checkbox]):not([type=range]),html[data-mode=light] main textarea,html[data-mode=light] main select,html[data-mode=light] .prow,html[data-mode=light] .pass,html[data-mode=light] .stack .big,html[data-mode=light] .big,html[data-mode=light] .modal>div{background:#fff!important;color:#23121a!important;border-color:#7d1426!important}
+html[data-mode=light] .modal p,html[data-mode=light] .modal h2{color:#23121a}
+html[data-mode=light] .big{color:#23121a}html[data-mode=light] main .hero{color:#fff}
+html[data-mode=light] main button.go,html[data-mode=light] main button.solid,html[data-mode=light] .modal button:not(.exit){background:#CE2B42!important;color:#fff!important}
+html[data-mode=light] main button.go *{color:#fff!important}
+html[data-mode=light] main button.go.locked{background:#e6d6d9!important;color:#6b5560!important}
+html[data-mode=light] main button.on,html[data-mode=light] main button.pill.on,html[data-mode=light] .modal button.exit{background:#23121a!important;color:#fff!important}
+html[data-mode=light] main button.on *{color:#fff!important}
+html[data-mode=light] .cats .c-bluff{color:#6D3FD1!important}html[data-mode=light] .cats .c-chaos{color:#B9480F!important}html[data-mode=light] .cats .c-word{color:#08706B!important}html[data-mode=light] .cats .c-dares{color:#8A5A00!important}html[data-mode=light] .cats button.on{color:#fff!important}
+html[data-mode=light] main .hero .play{background:#fff!important;color:#23121a!important}
+html[data-mode=light] body.home h2.sec{color:#fff}html[data-mode=light][data-theme2=shonen-zine] body.home h2.sec{color:#000}
+html[data-mode=light] .card small{color:#5d4a52}html[data-mode=light][data-theme2=shonen-zine] .card small{color:#fff}
+html[data-mode=light] .foot,html[data-mode=light] body.home main p{color:#fff}html[data-mode=light] body.settings .foot{color:#5d4a52}
+html .grid .wrap{content-visibility:visible;contain:none}
+html main .grid .wrap .star{min-height:0;height:36px;width:36px}
+html main .chips.cats button{padding:7px 8px;font-size:.8rem}html main .chips.cats{gap:4px}
+html main .chips.cats button{padding:7px 5px;font-size:.76rem;min-width:0}html main .chips.cats{gap:3px;justify-content:space-between}
