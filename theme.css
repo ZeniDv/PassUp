@@ -1,0 +1,70 @@
+/* Visual Identity 2.0: shared tokens, then per-theme values */
+:root,html[data-theme=dark]{--bg-base:#0B0B0F;--bg-surface:#15151C;--bg-elevated:#202027;--accent-primary:#F5224F;--cat-bluff:#A78BFA;--cat-chaos:#FF783E;--cat-word:#35D5D0;--cat-dares:#FFC857;--text-primary:#F7F7FA;--text-secondary:#A1A1AA;--bg:#0B0B0F;--card:#15151C;--ink:#F7F7FA;--accent:#F5224F;--glow:#f5224f1f}
+html{--radius-card:18px;--border-card:2px solid #35353f;--shadow-card:none;--clip-card:none;--pattern-bg:none;--tilt-odd:-1deg;--tilt-even:1deg;--btn-lip:5px}
+html[data-theme2=shonen-zine]{--radius-card:2px;--border-card:2px solid #F7F7FA;--shadow-card:4px 4px 0 #000;--clip-card:polygon(0 0,100% 3%,98% 100%,2% 97%);--pattern-bg:radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/9px 9px;--tilt-odd:0deg;--tilt-even:0deg;--btn-lip:2px}
+html[data-theme2=party-deck]{--radius-card:12px;--border-card:4px solid #EDE6D6;--shadow-card:0 6px 0 #000;--pattern-bg:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 12px);--tilt-odd:0deg;--tilt-even:0deg;--btn-lip:4px}
+[hidden]{display:none!important}
+html body{background:var(--pattern-bg),var(--bg-base);color:var(--text-primary)}
+html header{background:var(--bg-base)}header .mark{color:var(--text-primary);letter-spacing:.02em}header .mark b{color:var(--accent-primary)}
+html main button,html .modal button,html .upd button{border-radius:var(--radius-card);border:var(--border-card);border-bottom-width:var(--btn-lip);background:var(--bg-elevated);color:var(--text-primary);box-shadow:var(--shadow-card)}
+html main button:active{transform:translateY(3px);border-bottom-width:2px}
+html main button.go,html main button.solid,html .modal button:not(.exit){background:var(--accent-primary);border-color:#7d0f28;color:#fff}
+html main button.go.locked{background:#3a3a44;border-color:#222;color:#aaa}
+html main button.on,html main button.pill.on,html main .chips button.on{background:#f5224f33;border-color:var(--accent-primary)}
+html .big,html .slot,html .modal>div,html .row2,html .about,html .receipt{border-radius:var(--radius-card);border:var(--border-card);box-shadow:var(--shadow-card)}
+html .modal>div,html .row2,html .about{background:var(--bg-surface)}html .receipt{border-color:var(--cat-dares)}
+html body:not(.home):not(.settings) #app{background:var(--bg-surface);border:var(--border-card);border-radius:var(--radius-card)}
+html .dock,html body.home .dock{display:none}html body.home main{padding-bottom:32px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}html main .strip button{margin:0;padding:10px 4px;font-size:.85rem;text-align:center}
+.cats .c-bluff{color:var(--cat-bluff)!important}.cats .c-chaos{color:var(--cat-chaos)!important}.cats .c-word{color:var(--cat-word)!important}.cats .c-dares{color:var(--cat-dares)!important}
+html main .grid .card{border-color:var(--h);border-left-width:2px;clip-path:var(--clip-card);background:var(--bg-surface);box-shadow:none;position:relative;z-index:1}
+.wrap .card>.ni{color:var(--h)}.wrap .star{z-index:2}
+html .grid .wrap:nth-child(odd){transform:rotate(var(--tilt-odd))}html .grid .wrap:nth-child(even){transform:rotate(var(--tilt-even))}
+html main .hero{border-radius:var(--radius-card);border:var(--border-card);border-bottom-width:var(--btn-lip);border-color:var(--accent-primary)}
+html[data-theme2=playful-arcade] main .hero{background:radial-gradient(circle,#FFC857 3px,transparent 4px) 0 0/47px 53px,radial-gradient(circle,#35D5D0 3px,transparent 4px) 19px 23px/61px 43px,linear-gradient(135deg,#F5224F,#7d0f28)}
+html[data-theme2=shonen-zine] main .hero{background:repeating-conic-gradient(from 0deg at 85% 40%,#ffffff22 0 3deg,transparent 3deg 12deg),#c4103a;box-shadow:var(--shadow-card);clip-path:var(--clip-card)}
+html[data-theme2=shonen-zine] .wrap::before{content:'';position:absolute;inset:4px -4px -4px 4px;background:var(--h);clip-path:var(--clip-card)}
+html[data-theme2=shonen-zine] .card small{background:#000;color:#fff;align-self:flex-start;padding:2px 6px;opacity:1}
+html[data-theme2=shonen-zine] .sticker,html[data-theme2=shonen-zine] h2.sec{background:var(--cat-dares);color:#000;transform:rotate(-3deg);width:fit-content;padding:4px 10px;border-radius:0}
+html[data-theme2=shonen-zine] .pass{background:#000;border:2px solid #fff;padding:12px}
+html[data-theme2=party-deck] main .hero{background:repeating-linear-gradient(90deg,#ffffff14 0 6px,transparent 6px 14px),linear-gradient(160deg,#F5224F,#5c0718);border-style:double;border-width:8px}
+html[data-theme2=party-deck] main .grid .card{border-color:#EDE6D6;outline:2px solid var(--h);outline-offset:-9px;min-height:150px}
+html[data-theme2=party-deck] .wrap::after{content:'♠';position:absolute;right:14px;bottom:10px;z-index:2;color:var(--h);transform:rotate(180deg);pointer-events:none}
+html[data-theme2=party-deck] header #players{border:3px dashed #EDE6D6!important}
+html[data-theme2=party-deck] .cover{background:repeating-linear-gradient(45deg,#7d0f28 0 8px,#F5224F 8px 16px);border:8px solid #EDE6D6}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}html main .themes .tp{margin:0;padding:8px;text-align:center;font-size:.75rem}
+.tp i{display:block;height:16px;margin-bottom:5px;background:#F5224F}.tp i+i{background:#35D5D0;width:70%}
+.tp-playful-arcade i{border-radius:9px;border-bottom:4px solid #7d0f28}.tp-shonen-zine i{clip-path:polygon(0 0,100% 15%,95% 100%,3% 85%)}.tp-party-deck i{border:2px solid #EDE6D6;border-radius:3px}
+@media(prefers-reduced-motion:reduce){html .grid .wrap{transform:none!important}*{transition:none!important}}
+/* Phase 4: gameplay, reveal, Capture Rush, MVP */
+.catbadge{display:inline-block;font:700 11px 'Space Grotesk',system-ui;letter-spacing:.1em;color:#0B0B0F;padding:4px 10px;border-radius:var(--radius-card)}.b-bluff{background:var(--cat-bluff)}.b-chaos{background:var(--cat-chaos)}.b-word{background:var(--cat-word)}.b-dares{background:var(--cat-dares)}
+body:not(.home):not(.settings) h1{font-weight:700;letter-spacing:-.01em}
+html .pass{border-radius:var(--radius-card);border:var(--border-card);background:var(--bg-elevated);padding:22px 12px;box-shadow:var(--shadow-card);color:var(--text-primary)}
+html #t,html #lbt{font-variant-numeric:tabular-nums;color:var(--cat-dares)}html .bar{background:var(--accent-primary)}
+/* reveal cover: same slide-and-hold mechanic, themed face */
+html .cover{font-size:1.05rem;text-align:center}.cover::before{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center}
+html[data-theme2=playful-arcade] .cover{background:var(--bg-elevated)}html[data-theme2=playful-arcade] .cover::before{content:'▲';width:128px;height:128px;border-radius:50%;background:var(--accent-primary);border-bottom:10px solid #7d0f28;color:#fff;font-size:48px}
+html[data-theme2=shonen-zine] .cover{background:radial-gradient(#0003 1.5px,transparent 2px) 0 0/10px 10px,#F7F7FA;color:#000}html[data-theme2=shonen-zine] .cover::before{content:'SECRET';padding:14px 26px;border:6px double #000;background:var(--cat-dares);color:#000;font:700 34px 'Space Grotesk',system-ui;transform:translate(-50%,-50%) rotate(-8deg)}
+html[data-theme2=party-deck] .cover::before{content:'♠';width:120px;height:170px;border-radius:12px;border:4px solid #EDE6D6;background:#15151C;color:#EDE6D6;font-size:64px}
+/* Capture Rush chrome only; camera drawing is unchanged */
+html .cam{border:var(--border-card);border-radius:var(--radius-card)}html #msg{background:var(--bg-elevated);border-radius:var(--radius-card);padding:8px;font-weight:700;text-align:center}
+/* MVP and receipt */
+.receipt .crown{font-size:1rem;letter-spacing:.2em;color:#111}.receipt .champ{background:var(--cat-dares);border-radius:var(--radius-card);padding:10px}.receipt .rank{display:flex;gap:8px;text-align:left;margin:4px 0}.receipt .rank span{margin-left:auto}
+html .receipt{background:#fffdf5;color:#111}
+html[data-theme2=playful-arcade] .receipt{border:0;border-top:8px dashed var(--accent-primary);border-bottom:8px dashed var(--accent-primary);background:radial-gradient(circle at 0 50%,var(--bg-surface) 12px,transparent 13px),radial-gradient(circle at 100% 50%,var(--bg-surface) 12px,transparent 13px),#fffdf5}
+html[data-theme2=shonen-zine] .receipt{border:5px solid #000;background:radial-gradient(#0002 1px,transparent 1.5px) 0 0/8px 8px,#fff;box-shadow:6px 6px 0 var(--accent-primary)}.receipt::after{display:block;font-weight:700}html[data-theme2=shonen-zine] .receipt::after{content:'— END OF CHAPTER —'}
+html[data-theme2=party-deck] .receipt{border:8px solid #c99a2e;border-image:linear-gradient(135deg,#7a5a12,#FFC857,#fff3c4,#c99a2e,#7a5a12) 8}
+/* Phase 5: settings, players, presets, history */
+.tp i:first-child{height:26px;border-radius:0}.tp-playful-arcade i:first-child{border:2px solid #7d0f28;border-bottom-width:5px;border-radius:9px;transform:rotate(-2deg)}.tp-shonen-zine i:first-child{background:repeating-conic-gradient(at 80% 50%,#fff6 0 5deg,transparent 5deg 18deg),#F5224F;box-shadow:3px 3px 0 #FFC857;clip-path:none}.tp-party-deck i:first-child{width:22px;height:30px;margin-inline:auto;border-radius:4px;border:3px solid #EDE6D6}
+html main .themes .tp.on{border-color:var(--accent-primary);outline:2px solid var(--accent-primary)}
+html h3.label{color:var(--text-secondary);font-weight:700}
+html input:not([type=checkbox]):not([type=range]),html textarea,html select.sel{background:var(--bg-elevated);color:var(--text-primary);border:var(--border-card);border-radius:var(--radius-card)}
+html .skiphelp input{border:0}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;background:var(--bg-base);border:var(--border-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:8px 10px;margin:10px 0;position:relative}
+.prow::before{content:'P' attr(data-n);position:absolute;top:-10px;left:10px;background:var(--cat-dares);color:#000;font:700 11px 'Space Grotesk',system-ui;padding:2px 8px;border-radius:99px}
+.prow input{grid-column:1/-1}main .prow button{margin:4px 0;padding:8px;font-size:.85rem}
+html body[data-scr=players] main h2{color:var(--cat-dares)}
+html body[data-scr=list] main button:not(.go){text-align:left}
+html[data-theme2=shonen-zine] body[data-scr] h1{background:var(--text-primary);color:#000;padding:6px 14px;clip-path:var(--clip-card)}
+html[data-theme2=party-deck] body[data-scr] h1{border-block:4px double #EDE6D6;padding:8px 0}
+html main .chips.cats button{padding:8px 11px;font-size:.9rem}html main .chips.cats{gap:6px}

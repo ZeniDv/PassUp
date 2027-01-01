@@ -1,0 +1,31 @@
+(()=>{
+const KEY='passup_visual_theme',T={'playful-arcade':'Playful Arcade','shonen-zine':'Shonen Zine','party-deck':'Party Deck'};
+const get=()=>{try{const v=localStorage.getItem(KEY);return T[v]?v:'playful-arcade'}catch{return'playful-arcade'}};
+const apply=v=>{document.documentElement.dataset.theme2=v};
+const set=v=>{if(!T[v])return;try{localStorage.setItem(KEY,v)}catch{}apply(v)};
+apply(get());
+const mb=makeBackup;window.makeBackup=()=>({...mb(),visualTheme:get()});
+const rb=restoreBackup;window.restoreBackup=d=>{rb(d);if(T[d.visualTheme])set(d.visualTheme)};
+const GROUP=c=>/Mind/.test(c)?'bluff':/Social|Physical/.test(c)?'chaos':/Drink/.test(c)?'dares':'word';
+const HUE={bluff:'#A78BFA',chaos:'#FF783E',word:'#35D5D0',dares:'#FFC857'};
+let cat='all';
+const btn=(t,f,cls='')=>{const b=document.createElement('button');b.textContent=t;b.className=cls;b.onclick=f;return b};
+function decorate(){const chips=app.querySelector?.('.chips');if(!chips)return;
+const row=document.createElement('div');row.className='chips cats';
+const show=()=>{row.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));app.querySelectorAll('h2.sec').forEach(h=>{const g=h.nextElementSibling,k=GROUP(h.textContent);h.hidden=g.hidden=cat!=='all'&&k!==cat;g.querySelectorAll('.wrap').forEach(w=>w.style.setProperty('--h',HUE[k]))})};
+[['all','All'],['bluff','Bluff'],['chaos','Chaos'],['word','Word'],['dares','Dares']].forEach(([k,t])=>{const b=btn(t,()=>{cat=k;show()},'c-'+k);b.dataset.c=k;row.append(b)});
+chips.before(row);
+const quick=document.createElement('div');quick.className='strip';
+quick.append(btn('Resume Last',()=>{const g=all().find(x=>x[0]===load('recent',[])[0]);g?launch(g):alert('Play a game first.')}),btn('Random Game',()=>launch(pick(all()))),btn('★ Favorites',()=>{const f=[...app.querySelectorAll('.chips:not(.cats) button')].find(b=>b.textContent==='Favorites');cat='all';f?.click()}));
+app.querySelector('.hero')?.after?.(quick);
+app.querySelectorAll('.card small').forEach(s=>s.textContent=s.textContent.replace(/\+ players • (\d+) min/,'+P · $1m'));
+show()}
+const h0=home;home=function(){h0();decorate()};
+const s0=settings;settings=function(){s0();const old=app.querySelector?.('.seg2');if(!old)return;const box=document.createElement('div');box.className='themes';Object.entries(T).forEach(([k,n])=>{const b=btn('',()=>{set(k);settings()},'tp tp-'+k+(get()===k?' on':''));b.innerHTML=`<i></i><i></i><span>${n}${get()===k?' ✓':''}</span>`;box.append(b)});old.replaceWith(box)};
+const logo=$('#home');if(logo)logo.innerHTML='<img src="icon.svg" alt=""><span class="mark">PASS<b>UP</b></span>';
+$('#home').onclick=home;$('#settings').onclick=settings;home();
+})();
+(()=>{const h0=howto;howto=function(n,how,go){h0(n,how,go);const box=document.querySelector('.modal>div');if(!box?.insertAdjacentHTML)return;const c=Object.keys(GAMES).find(k=>GAMES[k].some(g=>g[0]===n))||'';const k=/Mind/.test(c)?'bluff':/Social|Physical/.test(c)?'chaos':/Drink/.test(c)?'dares':'word';box.insertAdjacentHTML('afterbegin',`<span class="catbadge b-${k}">${k.toUpperCase()}</span>`)}})();
+(()=>{const v0=view;view=function(t,h,b){const s=String(t);document.body.dataset.scr=s==='Players'?'players':/Saved Receipts|Session Photos|Edit preset|Party MVP/.test(s)?'list':s==='Settings'?'settings':'';v0(t,h,b)};
+const p0=players;players=function(){p0();app.querySelectorAll('[data-i]').forEach((i,k)=>{const row=i.parentElement;if(!row)return;row.className='prow';row.dataset.n=k+1})};
+$('#players').onclick=players;})();
